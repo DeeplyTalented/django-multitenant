@@ -2,7 +2,6 @@
 import os
 import sys
 
-
 SUPPORTED_ENVS = "tests"
 
 SETTINGS_MODULES = {

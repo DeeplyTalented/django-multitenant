@@ -25,7 +25,6 @@ from .utils import (
     get_tenant_column,
 )
 
-
 logger = logging.getLogger(__name__)
 
 
@@ -156,7 +155,7 @@ class TenantModelMixin:
                 type(self)._tenant_attrnames = attrnames
         return attrnames
 
-    # pylint: disable=too-many-arguments
+    # pylint: disable=too-many-arguments,too-many-positional-arguments
     # Django 6.0 added the returning_fields argument, *args forwards it.
     def _do_update(
         self, base_qs, using, pk_val, values, update_fields, forced_update, *args

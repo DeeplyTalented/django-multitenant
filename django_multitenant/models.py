@@ -4,7 +4,6 @@ from django.db import models
 
 from .mixins import TenantManagerMixin, TenantModelMixin
 
-
 logger = logging.getLogger(__name__)
 
 
