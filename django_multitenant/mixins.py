@@ -144,7 +144,8 @@ class TenantModelMixin:
     def _get_tenant_attrnames(self):
         # __setattr__ runs for every field Django sets while loading a row, so the
         # tenant field names are cached per model class when TenantMeta declares them.
-        # The other declarations can depend on instance state and are looked up each time.
+        # TenantMeta and tenant_field are read once per class: changing either later
+        # has no effect. The other declarations can depend on instance state and are looked up each time.
         attrnames = type(self).__dict__.get("_tenant_attrnames")
         if attrnames is None:
             attrnames = (self.tenant_field, get_tenant_field(self).name)

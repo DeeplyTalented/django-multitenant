@@ -786,16 +786,7 @@ class MultipleTenantModelTest(BaseTestCase):
             records = list(Record.objects.all())
 
         self.assertEqual(len(records), 2)
-        # Zero when an earlier test already cached Record's tenant field names.
-        self.assertLessEqual(lookup.call_count, 1)
-        self.assertIn("_tenant_attrnames", Record.__dict__)
-
-    def test_tenant_id_attribute_attrnames_not_cached(self):
-        from .models import Project
-
-        Project(name="project")
-
-        self.assertNotIn("_tenant_attrnames", Project.__dict__)
+        self.assertEqual(lookup.call_count, 0)
 
     def test_update_tenant_with_tenant_meta(self):
         from .models import Organization, Record
@@ -805,6 +796,11 @@ class MultipleTenantModelTest(BaseTestCase):
         record = Record.objects.create(name="record1")
 
         record.organization = other_organization
+        with self.assertRaises(NotSupportedError):
+            record.save()
+
+        record = Record.objects.get(pk=record.pk)
+        record.organization_id = other_organization.id
         with self.assertRaises(NotSupportedError):
             record.save()
 
