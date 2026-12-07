@@ -1,5 +1,6 @@
 from datetime import date
 import re
+from unittest import mock
 import pytest
 import django
 
@@ -770,6 +771,42 @@ class MultipleTenantModelTest(BaseTestCase):
 
         record = Record.objects.first()
         self.assertEqual(record.organization_id, organization.id)
+
+    def test_tenant_meta_attrnames_looked_up_once_per_model(self):
+        from django_multitenant import mixins
+        from .models import Record
+
+        set_current_tenant(self.organization)
+        Record.objects.create(name="record1")
+        Record.objects.create(name="record2")
+
+        with mock.patch.object(
+            mixins, "get_tenant_field", wraps=mixins.get_tenant_field
+        ) as lookup:
+            records = list(Record.objects.all())
+
+        self.assertEqual(len(records), 2)
+        # Zero when an earlier test already cached Record's tenant field names.
+        self.assertLessEqual(lookup.call_count, 1)
+        self.assertIn("_tenant_attrnames", Record.__dict__)
+
+    def test_tenant_id_attribute_attrnames_not_cached(self):
+        from .models import Project
+
+        Project(name="project")
+
+        self.assertNotIn("_tenant_attrnames", Project.__dict__)
+
+    def test_update_tenant_with_tenant_meta(self):
+        from .models import Organization, Record
+
+        other_organization = Organization.objects.create(name="other organization")
+        set_current_tenant(self.organization)
+        record = Record.objects.create(name="record1")
+
+        record.organization = other_organization
+        with self.assertRaises(NotSupportedError):
+            record.save()
 
     def test_save_tenant_unset(self):
         unset_current_tenant()
