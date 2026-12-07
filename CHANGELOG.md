@@ -1,3 +1,7 @@
+### Django-Multitenant v4.2.1 (December 7, 2026) ###
+
+* Caches tenant field names per model class in `TenantModelMixin.__setattr__`, so loading rows no longer looks them up for every field (#2)
+
 ### Django-Multitenant v4.2.0 (September 29, 2026) ###
 
 * Published as `django-multitenant-dt`, the DeeplyTalented fork of `django-multitenant`
