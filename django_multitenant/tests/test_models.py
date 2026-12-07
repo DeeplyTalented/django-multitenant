@@ -1,14 +1,16 @@
 from datetime import date
 import re
+from unittest import mock
 import pytest
 import django
 
 from django.conf import settings
-from django.db import connection
+from django.db import connection, models
 from django.db.models import Count, F, Value
 from django.db.models.functions import Concat
 from django.db.utils import NotSupportedError, DataError, IntegrityError
-from django.test.utils import CaptureQueriesContext
+from django.test.utils import CaptureQueriesContext, isolate_apps
+from django_multitenant.models import TenantModel
 from .models import Store, Product, Purchase, Staff, StoreStaff
 
 
@@ -770,6 +772,59 @@ class MultipleTenantModelTest(BaseTestCase):
 
         record = Record.objects.first()
         self.assertEqual(record.organization_id, organization.id)
+
+    def test_tenant_meta_attrnames_looked_up_once_per_model(self):
+        from django_multitenant import mixins
+        from .models import Record
+
+        set_current_tenant(self.organization)
+        Record.objects.create(name="record1")
+        Record.objects.create(name="record2")
+
+        with mock.patch.object(
+            mixins, "get_tenant_field", wraps=mixins.get_tenant_field
+        ) as lookup:
+            records = list(Record.objects.all())
+
+        self.assertEqual(len(records), 2)
+        self.assertEqual(lookup.call_count, 0)
+
+    def test_update_tenant_with_tenant_meta(self):
+        from .models import Organization, Record
+
+        other_organization = Organization.objects.create(name="other organization")
+        set_current_tenant(self.organization)
+        record = Record.objects.create(name="record1")
+
+        record.organization = other_organization
+        with self.assertRaises(NotSupportedError):
+            record.save()
+
+        record = Record.objects.get(pk=record.pk)
+        record.organization_id = other_organization.id
+        with self.assertRaises(NotSupportedError):
+            record.save()
+
+    @isolate_apps("django_multitenant.tests")
+    def test_tenant_meta_attrnames_cached_per_model_class(self):
+        class Parent(TenantModel):
+            tenant_a = models.IntegerField()
+
+            class TenantMeta:
+                tenant_field_name = "tenant_a"
+
+        class Child(Parent):
+            tenant_b = models.IntegerField()
+
+            class TenantMeta:
+                tenant_field_name = "tenant_b"
+
+        Parent(tenant_a=1)
+        # id, tenant_a, parent_ptr_id, tenant_b
+        child = Child.from_db("default", None, [1, 1, 1, 1])
+        child.tenant_b = 2
+        with self.assertRaises(NotSupportedError):
+            child.save()
 
     def test_save_tenant_unset(self):
         unset_current_tenant()

@@ -3,7 +3,6 @@ import inspect
 from django.apps import apps
 from .settings import TENANT_USE_ASGIREF
 
-
 if TENANT_USE_ASGIREF:
     # asgiref must be installed, its included with Django >= 3.0
     from asgiref.local import Local as local

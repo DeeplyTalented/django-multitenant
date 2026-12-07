@@ -24,15 +24,13 @@ def get_operations():
 
     operations += [
         # Drop constraints
-        migrations.RunSQL(
-            """
+        migrations.RunSQL("""
         ALTER TABLE tests_aliasedtask
         DROP CONSTRAINT tests_aliasedtask_pkey CASCADE;
 
         ALTER TABLE tests_aliasedtask ADD CONSTRAINT
         tests_aliasedtask_pkey PRIMARY KEY (account_id, id);
-        """
-        ),
+        """),
         migrations.RunSQL(
             "ALTER TABLE tests_country DROP CONSTRAINT tests_country_pkey CASCADE;"
         ),

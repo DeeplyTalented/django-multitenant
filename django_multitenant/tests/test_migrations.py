@@ -7,7 +7,6 @@ from django.test import TransactionTestCase
 from django_multitenant.db import migrations
 from .utils import undistribute_table, is_table_distributed
 
-
 if settings.USE_CITUS:
 
     class MigrationTest(TransactionTestCase):
