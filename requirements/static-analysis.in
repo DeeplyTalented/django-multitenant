@@ -6,7 +6,4 @@ pytest
 pytest-cov
 pytest-django
 prospector[with_everything]
-Sphinx
-sphinxnotes.strike
-sphinx_rtd_theme
 djangorestframework
