@@ -4,8 +4,6 @@
 #
 #    pip-compile --output-file=requirements/static-analysis-requirements.txt requirements/static-analysis.in
 #
-alabaster==1.0.0
-    # via sphinx
 asgiref==3.13.0
     # via django
 ast-serialize==0.13.1
@@ -15,8 +13,6 @@ astroid==4.4.0
     #   pylint
     #   pylint-celery
     #   requirements-detector
-babel==2.19.0
-    # via sphinx
 bandit==1.9.4
     # via prospector
 black==26.12.0
@@ -39,11 +35,8 @@ django==6.1.4
     #   djangorestframework
 djangorestframework==3.18.3
     # via -r requirements/static-analysis.in
-docutils==0.22.4
-    # via
-    #   pyroma
-    #   sphinx
-    #   sphinx-rtd-theme
+docutils==0.23.2
+    # via pyroma
 dodgy==0.2.1
     # via prospector
 exam==0.10.6
@@ -54,20 +47,14 @@ flake8-polyfill==1.0.2
     # via pep8-naming
 idna==3.21
     # via requests
-imagesize==2.0.1
-    # via sphinx
 iniconfig==2.3.1
     # via pytest
 isort==9.0.2
     # via pylint
-jinja2==3.1.6
-    # via sphinx
 librt==0.17.0
     # via mypy
 markdown-it-py==4.3.0
     # via rich
-markupsafe==3.0.4
-    # via jinja2
 mccabe==0.7.0
     # via
     #   flake8
@@ -95,7 +82,6 @@ packaging==26.4
     #   pyroma
     #   pytest
     #   requirements-detector
-    #   sphinx
 pathspec==1.1.1
     # via
     #   black
@@ -129,7 +115,6 @@ pygments==2.21.0
     #   pyroma
     #   pytest
     #   rich
-    #   sphinx
 pylint==4.1.5
     # via
     #   prospector
@@ -166,15 +151,11 @@ pyyaml==6.0.4
     #   bandit
     #   prospector
 requests==2.34.2
-    # via
-    #   pyroma
-    #   sphinx
+    # via pyroma
 requirements-detector==1.6.0
     # via prospector
 rich==15.0.0
     # via bandit
-roman-numerals==4.1.0
-    # via sphinx
 ruff==0.17.6
     # via prospector
 semver==3.2.1
@@ -182,33 +163,7 @@ semver==3.2.1
 setoptconf-tmp==0.3.1
     # via prospector
 snowballstemmer==3.2.1
-    # via
-    #   pydocstyle
-    #   sphinx
-sphinx==9.2.0
-    # via
-    #   -r requirements/static-analysis.in
-    #   sphinx-rtd-theme
-    #   sphinxcontrib-jquery
-    #   sphinxnotes-strike
-sphinx-rtd-theme==3.1.0
-    # via -r requirements/static-analysis.in
-sphinxcontrib-applehelp==2.0.0
-    # via sphinx
-sphinxcontrib-devhelp==2.0.0
-    # via sphinx
-sphinxcontrib-htmlhelp==2.1.0
-    # via sphinx
-sphinxcontrib-jquery==4.1
-    # via sphinx-rtd-theme
-sphinxcontrib-jsmath==2.0.0
-    # via sphinx
-sphinxcontrib-qthelp==2.0.0
-    # via sphinx
-sphinxcontrib-serializinghtml==2.0.0
-    # via sphinx
-sphinxnotes-strike==2.0
-    # via -r requirements/static-analysis.in
+    # via pydocstyle
 sqlparse==0.6.1
     # via django
 stevedore==5.10.0
